@@ -1,11 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Clean up any quotes or spacing added in .env file
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim().replace(/^"|"$/g, '')
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim().replace(/^"|"$/g, '')
 
 // Determine if we should use Mock fallback
 export const isMock = !supabaseUrl || !supabaseAnonKey || 
                        supabaseUrl.includes('YOUR_') || 
+                       supabaseAnonKey.includes('YOUR_') || 
                        supabaseUrl === '' || 
                        supabaseAnonKey === ''
 
@@ -28,7 +30,7 @@ const setStorageItem = (key, val) => {
   }
 }
 
-// Seed initial mock job postings if they don't exist
+// Seed initial mock job postings & profiles if they don't exist
 const seedMockData = () => {
   const jobsKey = 'smart_hr_jobs'
   const currentJobs = getStorageItem(jobsKey)
@@ -63,6 +65,35 @@ const seedMockData = () => {
       }
     ]
     setStorageItem(jobsKey, defaultJobs)
+  }
+
+  const profilesKey = 'smart_hr_profiles'
+  const currentProfiles = getStorageItem(profilesKey)
+  if (currentProfiles.length === 0) {
+    const defaultProfiles = [
+      {
+        id: 'mock-cand-1',
+        email: 'candidate@test.com',
+        full_name: 'Alice Candidate',
+        role: 'candidate',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: 'mock-hr-1',
+        email: 'hr@test.com',
+        full_name: 'Recruiter Bob',
+        role: 'hr',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: 'mock-int-1',
+        email: 'interviewer@test.com',
+        full_name: 'Interviewer Charlie',
+        role: 'interviewer',
+        created_at: new Date().toISOString()
+      }
+    ]
+    setStorageItem(profilesKey, defaultProfiles)
   }
 }
 
