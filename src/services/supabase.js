@@ -28,7 +28,7 @@ const setStorageItem = (key, val) => {
   }
 }
 
-// Seed initial mock job postings if they don't exist
+// Seed initial mock job postings & profiles if they don't exist
 const seedMockData = () => {
   const jobsKey = 'smart_hr_jobs'
   const currentJobs = getStorageItem(jobsKey)
@@ -63,6 +63,35 @@ const seedMockData = () => {
       }
     ]
     setStorageItem(jobsKey, defaultJobs)
+  }
+
+  const profilesKey = 'smart_hr_profiles'
+  const currentProfiles = getStorageItem(profilesKey)
+  if (currentProfiles.length === 0) {
+    const defaultProfiles = [
+      {
+        id: 'mock-cand-1',
+        email: 'candidate@test.com',
+        full_name: 'Alice Candidate',
+        role: 'candidate',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: 'mock-hr-1',
+        email: 'hr@test.com',
+        full_name: 'Recruiter Bob',
+        role: 'hr',
+        created_at: new Date().toISOString()
+      },
+      {
+        id: 'mock-int-1',
+        email: 'interviewer@test.com',
+        full_name: 'Interviewer Charlie',
+        role: 'interviewer',
+        created_at: new Date().toISOString()
+      }
+    ]
+    setStorageItem(profilesKey, defaultProfiles)
   }
 }
 
