@@ -1,11 +1,13 @@
 import { createClient } from '@supabase/supabase-js'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+// Clean up any quotes or spacing added in .env file
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL || '').trim().replace(/^"|"$/g, '')
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY || '').trim().replace(/^"|"$/g, '')
 
 // Determine if we should use Mock fallback
 export const isMock = !supabaseUrl || !supabaseAnonKey || 
                        supabaseUrl.includes('YOUR_') || 
+                       supabaseAnonKey.includes('YOUR_') || 
                        supabaseUrl === '' || 
                        supabaseAnonKey === ''
 
